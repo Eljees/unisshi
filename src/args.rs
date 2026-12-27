@@ -15,10 +15,14 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
+	/// Create today's diary report
 	Today {
+		/// Replace today's report if it already exists
 		#[arg(long)]
 		overwrite: bool
 	},
+	/// Append a thought to today's existing report
 	Thought,
+	/// Revisit unchecked items in today's report
 	Recheck,
 }
